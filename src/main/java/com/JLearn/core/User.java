@@ -5,7 +5,6 @@ public abstract class User {
     private String username;
     private String email;
     private String password;
-    protected Course course;
     
     public User(String id, String user, String mail, String pass){
         userID = id;
@@ -14,28 +13,40 @@ public abstract class User {
         password = pass;
     }
     public User(){
-        
         this("NA", "null", "null", "null");
     }
     
-    void login(String email, String password){
+   public boolean login(String email, String password) {
+       if(this.email.equals(email) && this.password.equals(password)){
+          return true;
+       }
+       return false;
     }
 
-    abstract void showDashBoard();
+    public abstract String showDashBoard();
 
-    protected String getUserName(){
+    public String getUsername(){
         return username;
     }
 
-    protected char[] getPassword(){
-        return password.toCharArray();
-    }
+    /*public void setUserID(String ID){
+        if(this instanceof Student){
+           userID = ID;
+        }
+        else{
+           System.out.print("Only students allowed to change their IDs");
+        }
+    }*/
 
-    protected String getEmail(){
+    public String getEmail(){
         return email;
     }
-    protected String getuserID(){
-        return userID;
+
+    public void setUserEmail(String email){
+        this.email = email;
     }
-    
+
+    public String getuserID(){
+        return userID;
+    }    
 }

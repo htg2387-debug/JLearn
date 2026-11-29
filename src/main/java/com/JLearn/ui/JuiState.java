@@ -1,9 +1,11 @@
 package com.JLearn.ui;
 
-import java.awt.Color;
-import java.awt.Cursor;
+import javax.imageio.ImageIO;
 
+import java.awt.*;
 import javax.swing.*;
+
+import com.formdev.flatlaf.FlatClientProperties;
 
 public abstract class JuiState {
     protected  JMenuBar menubar;
@@ -14,16 +16,32 @@ public abstract class JuiState {
     protected  JTextField searchField = new JTextField(COLUMNS);
     protected  JPanel mainPanel;
     protected  JMenu[] menu;
-    protected  final JButton soButton = new JButton("Sign Out");
-
+    private final Image background = loadBackground();
+    String  s = FlatClientProperties.PLACEHOLDER_TEXT;
 
     protected  JuiState(){
-        mainFrame = new JFrame("Learn Java");
-        Utility.stylizedButton(soButton, new String[]{Colors.GREY,Colors.RED, Colors.DARK_RED, Colors.GREY, Colors.BLACK});
-        mainPanel = new JPanel();
+        mainFrame = new JFrame("JLearn");
+        searchField.putClientProperty(FlatClientProperties.PLACEHOLDER_TEXT, "Search.");
+        mainPanel = new JPanel() {
+        @Override
+        protected void paintComponent(Graphics graphic) {
+            super.paintComponent(graphic);
+            if (background != null) {
+                ((Graphics2D) graphic).setRenderingHint(RenderingHints.KEY_INTERPOLATION,
+                                                RenderingHints.VALUE_INTERPOLATION_BILINEAR);
+                graphic.drawImage(background, 0, 0, getWidth(), getHeight(), this);
+            }
+        }
+      };
         juiStateInIt();
     }
-
+    private static Image loadBackground() {
+        try {
+            return ImageIO.read(JuiState.class.getResource("/night_lake_4k.png"));
+        } catch (Exception e) {
+            return null;
+        }
+    }
     protected  JMenu[] createMenu() {
         if(menu == null){
          menu = new JMenu[Init.Menu.values().length];
@@ -49,7 +67,8 @@ public abstract class JuiState {
                 for (int i = 0; i < mainButtons.length; i++){
                     mainButtons[i] = new JButton(Init.Button.values()[i].
                                          toString().toLowerCase());
-                    mainButtons[i].setCursor(new Cursor(Cursor.HAND_CURSOR));
+                    mainButtons[i].setCursor(Cursor.getPredefinedCursor(0));
+                    mainButtons[i].setBackground(Color.DARK_GRAY);
             }
         }
         return mainButtons;
@@ -72,18 +91,14 @@ public abstract class JuiState {
         return frame;
     }
 
-    protected JToolBar createToolBar(JToolBar toolbar){
-        if(toolbar == null){
-          toolbar = new JToolBar();
-          for (JButton b : createMainButtons()){
-               toolbar.add(b);
-             }
-        }
-        return toolbar;
+    public JButton[] getMainButtons(){
+       
+        return mainButtons;
     }
 
     protected void juiStateInIt(){  
-        Utility.addComponents(mainPanel,createToolBar(toolbar), searchField);
+        Customizable.addComps(mainPanel,createMainButtons());
+        mainPanel.add(searchField);
         setDefaultFrameState(mainFrame, true).add(mainPanel); 
     }
 

@@ -8,8 +8,6 @@ import java.awt.event.MouseEvent;
 @FunctionalInterface
 public interface ButtonListener extends MouseListener{
 
-   abstract void mouseClicked(MouseEvent var1);
-
    default void mousePressed(MouseEvent var1){
 
    }

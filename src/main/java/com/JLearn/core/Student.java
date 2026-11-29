@@ -1,17 +1,25 @@
 package com.JLearn.core;
+import java.util.EnumSet;
+
 
 public class Student extends User {
-    private final Permissions[] stdPerms = new Permissions[]
-    {
-      Permissions.VIEW_COURSE,
-      Permissions.VIEW_STUDENT_DETAILS,                               
-      Permissions.VIEW_INSTRUCTOR_DETAILS
-    };
+    private final EnumSet<Permissions> permissions = EnumSet.of(Permissions.VIEW_COURSE, Permissions.VIEW_INSTRUCTOR_DETAILS);
+    
 
-   @Override
-   public void showDashBoard(){
-     stdPerms[0] = stdPerms[1];
+    public Student(String id, String user, String mail, String pass){
+      super(id, user, mail, pass);
+    }
+    public Student(){
+       this("null", "null", "null", "null");
     }
 
+   @Override
+    public String showDashBoard() {
+        return "STUDENT";
+    }
+
+    public EnumSet<Permissions> getPermissions(){
+      return EnumSet.copyOf(permissions);
+    }
     
 }

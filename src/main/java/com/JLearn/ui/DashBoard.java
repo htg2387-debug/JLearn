@@ -8,14 +8,13 @@ import com.JLearn.core.User;
 import java.awt.BorderLayout;
 import java.awt.CardLayout;
 import java.awt.FlowLayout;
-import java.awt.Font;
-import javax.swing.BorderFactory;
-import javax.swing.JButton;
-import javax.swing.JLabel;
-import javax.swing.JOptionPane;
-import javax.swing.JPanel;
-import javax.swing.JScrollPane;
-import javax.swing.JTextArea;
+import java.awt.GridLayout;
+import java.util.Map;
+import java.awt.Component;
+import java.awt.Dimension;
+
+import javax.swing.*;
+import javax.swing.border.BevelBorder;
 
 public class DashBoard extends JPanel implements Customizable{
     private final JLabel welcome = new JLabel("Welcome");
@@ -36,7 +35,7 @@ public class DashBoard extends JPanel implements Customizable{
 
         panel.add(buildAdminView(), "ADMIN");
         panel.add(buildInstructorView(), "INSTRUCTOR");
-        panel.add(buildLearnerView(), "LEARNER");
+        panel.add(buildStudentView(), "LEARNER");
         this.add(buildHeader(), BorderLayout.NORTH);
         this.add(panel, BorderLayout.CENTER);
         this.add(buildFooter(), BorderLayout.SOUTH);
@@ -50,9 +49,9 @@ public class DashBoard extends JPanel implements Customizable{
 
     public void showForRole(String username, String role) {
         welcome.setText("Welcome, " + username);
-        this.role.setText("Role:"+role);
+        this.role.setText("Status:"+role);
         layout.show(panel, role);
-        log("Opened " + role + " dashboard for " + username);
+        log("Opened " + role + " portal for " + username);
     }
 
     public void onSignOut(Runnable action) {
@@ -63,11 +62,119 @@ public class DashBoard extends JPanel implements Customizable{
         log.append(message + "\n");
     }
 
+    private void addCreatedCourse(){
+        Integer d = 0;
+        String id = "", name = "", instID = "", content = "";
+        boolean exception = false;
+        String fields[] = new String[]{"Name:", "Instructor ID:", "Content Type:", "Duration:"};
+        JTextField field[] = new JTextField[fields.length];
+
+        try{
+            id = JOptionPane.showInputDialog(this,"Course ID:");
+            if(id != null && !id.trim().isEmpty() && !platform.getCourseList().containsKey(id))
+            {
+                for(int i = 0; i < field.length; i++){
+                    field[i] = new JTextField(10);
+                    field[i].setBorder(BorderFactory.createTitledBorder(fields[i]));
+                }
+
+                int opt = JOptionPane.showConfirmDialog(this, field, "Add Course", JOptionPane.OK_CANCEL_OPTION);
+               
+                if (opt == JOptionPane.CANCEL_OPTION || opt == JOptionPane.CLOSED_OPTION)
+                { 
+                    throw new IllegalArgumentException("Aborted");
+                }
+
+                name = field[0].getText();
+                instID = field[1].getText();
+                content = field[2].getText();
+
+                if(name.trim().isEmpty() || instID.trim().isEmpty() || content.trim().isEmpty())
+                {
+                    throw new IllegalArgumentException("All fields required.");
+                }
+
+                d = Integer.valueOf(field[3].getText());
+                
+                if(d <= 0)
+                {
+                    exception = true;
+                    throw new IllegalArgumentException("Invalid duration.");
+                }
+            }
+
+            else if(platform.getCourseList().containsKey(id))
+            {
+                throw new IllegalArgumentException("Course already exists");
+            }
+
+            else
+            {
+                throw new IllegalArgumentException("Invalid course ID");
+            }
+        }
+
+        catch(NumberFormatException e)
+        {
+            JOptionPane.showMessageDialog(this, "Enter valid number");
+            exception = true;
+        }
+        catch(IllegalArgumentException e)
+        {
+            JOptionPane.showMessageDialog(this, e.getMessage());
+            exception = true;
+        }
+         if(!exception)
+        {
+            Course c = new Course(id, name, content, instID, d);
+            platform.addCourse(c);
+            log("Added to list:\nCourse ID: "+id+"\nName:"+name+"\nInstructorID:"+instID);
+        }
+        else
+        {
+            log("Failed to add course");
+            return;
+        }
+    }
+
+    private void deleteCourse(){
+        try{
+            String courseID = JOptionPane.showInputDialog("Course ID");
+            if(platform.getCourseList().containsKey(courseID))
+            {
+                int opt = JOptionPane.showConfirmDialog(this,"Are you sure you want to delete this course?");
+                if(opt != JOptionPane.CANCEL_OPTION || opt != JOptionPane.CLOSED_OPTION)
+                {
+                    platform.removeCourse(courseID);
+                }
+            }
+            }
+        catch(NullPointerException e){
+            e.printStackTrace();
+            JOptionPane.showMessageDialog(this, e.getCause());
+        }      
+    }
+    private void manageUsers() {
+    Map<String, User> s = platform.getUserList();
+    JTextArea a = new JTextArea(15, 30);
+    a.setEditable(false);
+    for (User u : s.values()) {
+        a.append("UserID: " + u.getuserID() + "\n");
+        a.append("User Email: " + u.getEmail() + "\n");
+        a.append("Username: " + u.getUsername() + "\n");
+        a.append("----------------------------\n");
+    }
+
+    JScrollPane scrollPane = new JScrollPane(a);
+    JOptionPane.showMessageDialog(this, scrollPane, "Admin View: User List", JOptionPane.PLAIN_MESSAGE);
+}
+
     private JPanel buildAdminView() {
-        return buildPanel("Admin Controls",
-            button("Create Course", () -> log("Admin: Created Course")),
-            button("Delete Course", () -> log("Admin: Deleted Course")),
-            button("Manage Users", () -> log("Admin: Managed Users")));
+        
+        return buildPanel("Admin:",
+            button("Add Course", this::addCreatedCourse),
+            button("Delete Course", this::deleteCourse),
+            button("Manage Users",this::manageUsers));
     }
 
     private JPanel buildInstructorView() {
@@ -77,8 +184,8 @@ public class DashBoard extends JPanel implements Customizable{
             button("Upload Content", () -> log("Instructor action: Upload Content")));
     }
 
-    private JPanel buildLearnerView() {
-            JPanel p = buildPanel("Learner Controls", button("Enroll in Course", this::enroll),
+    private JPanel buildStudentView() {
+            JPanel p = buildPanel("Student Controls", button("Enroll in Course", this::enroll),
             button("View Course Content", this::viewCourse),
             button("Complete Quiz", () -> log("Learner action: Complete Quiz"))); 
         
@@ -99,7 +206,8 @@ public class DashBoard extends JPanel implements Customizable{
             log(c.displayCourseDetails());
         }
     }
-
+    
+   
     private Course askCourse() {
         String id = JOptionPane.showInputDialog(this, "Course ID:");
         if (id == null) {
@@ -136,9 +244,7 @@ public class DashBoard extends JPanel implements Customizable{
         JPanel header = new JPanel(new BorderLayout());
         JPanel info = new JPanel(new FlowLayout(FlowLayout.LEFT, 10, 0));
 
-        welcome.setFont(welcome.getFont().deriveFont(Font.BOLD, 16f));
-
-        Customizable.addComps(info,welcome,role);
+        addComps(info,welcome,role);
 
         header.add(info, BorderLayout.WEST);
 

@@ -21,7 +21,6 @@ public class Registration extends JDialog implements Customizable{
     JLabel label = new JLabel(text);
 
 
-
     public Registration(JFrame frame, int columns) {
         super(frame, "Register", true);
         setUpDialogBox(this, wrapper, panel, columns, d);

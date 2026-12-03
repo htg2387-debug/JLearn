@@ -2,12 +2,9 @@ package com.JLearn.ui;
 
 import javax.swing.*;
 
-import java.util.Arrays;
 import java.awt.*;
-import java.awt.image.BufferedImage;
-import java.awt.image.ConvolveOp;
-import java.awt.image.Kernel;
 
+import com.JLearn.core.Course;
 import com.formdev.flatlaf.FlatClientProperties;
 
 
@@ -62,5 +59,4 @@ public interface Customizable {
         stylizedButton(button, new String[]{ "#6761619c", "#ef18187b", "#e90d0dd3", "#0a2d2000", "#74585861" });
         }
     }
-
 }

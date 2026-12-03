@@ -1,8 +1,5 @@
 package com.JLearn.core;
 import java.util.EnumSet;
-import java.util.Set;
-import java.util.Collection;
-
 
 public class Admin extends User {
     private final EnumSet<Permissions> permissions;

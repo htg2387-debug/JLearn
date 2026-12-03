@@ -12,6 +12,7 @@ public abstract class User {
         email = mail;
         password = pass;
     }
+    
     public User(){
         this("NA", "null", "null", "null");
     }

@@ -9,7 +9,7 @@ import com.formdev.flatlaf.FlatClientProperties;
 
 public abstract class JuiState {
     protected  JMenuBar menubar;
-    protected  JFrame mainFrame;
+    protected static  JFrame mainFrame;
     protected  final int COLUMNS = 10;
     protected  JToolBar toolbar;
     protected  JButton[] mainButtons;
@@ -100,6 +100,9 @@ public abstract class JuiState {
         Customizable.addComps(mainPanel,createMainButtons());
         mainPanel.add(searchField);
         setDefaultFrameState(mainFrame, true).add(mainPanel); 
+    }
+    public static JFrame getMainFrame(){
+        return mainFrame;
     }
 
 }

@@ -17,7 +17,7 @@ public class Interactive extends JuiState  implements Customizable{
     private final Registration regis = new Registration(mainFrame, COLUMNS);
     private final DashBoard dashBoard = new DashBoard();
     private char[] password;
-    protected boolean visible;
+    private boolean visible;
 
     public Interactive(Platform platform){
         super();
@@ -53,9 +53,9 @@ public class Interactive extends JuiState  implements Customizable{
             String name = regis.name.getText();
             boolean filled = !(user.isBlank() || pass.isBlank() || email.isBlank() || name.isBlank());
             boolean passSuccess = pass.length() >= 7;
-
-            if(filled && passSuccess){
-                    registerStudent(user,name,email,pass);
+            if(filled && passSuccess)
+                {
+                    platform.addUser((User)new Student(platform.nextUserID("S"), name, email, pass));
                     regis.setText("Registered Successfully", false);
                     Timer t = new Timer(2000, e2->{
                     regis.setVisible(false);});
@@ -72,13 +72,8 @@ public class Interactive extends JuiState  implements Customizable{
                      regis.remove(regis.label);
                 }
                 else{
-                      Timer t2 = new Timer(1000, e2->{
-                       regis.setText("Field can not be empty", true);
-                      });
-                      t2.setRepeats(false);
-                      t2.start();
+                     regis.setText("Field can not be empty", true); 
                      regis.remove(regis.label);
-                    regis.setVisible(true);
                 }
             }
         });
@@ -117,19 +112,6 @@ public class Interactive extends JuiState  implements Customizable{
         regis.setLocationRelativeTo(mainFrame);
         regis.setVisible(true);
      }
-   }
-
-   private void registerStudent(String id, String name, String mail, String pass){
-       if(platform.getUserList().containsKey(id)){
-          regis.setText("UserID aleady taken", true);
-       }
-        if(!(platform.userByEMailID(mail) == null)){
-          regis.setText("Email not available", true);
-       }
-       else{
-         User student = new Student(id, name, mail, String.valueOf(pass));
-         platform.addUser(student);
-       }
    }
 
     public void showLoginScreen(){

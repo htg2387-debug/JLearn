@@ -31,7 +31,6 @@ JLearn/
         ├── RegisterDialog.java              # Modal user registration prompt
         ├── Init.java                        # UI component enums (Buttons, Menus, Fields)
         ├── ButtonListener.java              # Functional interface adapter for MouseListener
-        ├── Colors.java                      # Hex color constants for component styling
         └── Utility.java                     # Helper methods for component layout and FlatLaf styling
 ```
 

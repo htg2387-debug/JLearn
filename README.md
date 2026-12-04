@@ -31,7 +31,6 @@ JLearn/
         ├── RegisterDialog.java              # Modal user registration prompt
         ├── Init.java                        # UI component enums (Buttons, Menus, Fields)
         ├── ButtonListener.java              # Functional interface adapter for MouseListener
-        ├── Colors.java                      # Hex color constants for component styling
         └── Utility.java                     # Helper methods for component layout and FlatLaf styling
 ```
 
@@ -59,8 +58,3 @@ JLearn/
    ```
 
 *(Alternatively, open the `JLearn` folder in VS Code, IntelliJ IDEA, or Eclipse and run `Main.java` directly.)*
-
-## Default Test Credentials
-
-* **Username:** `abc`
-* **Password:** `123`

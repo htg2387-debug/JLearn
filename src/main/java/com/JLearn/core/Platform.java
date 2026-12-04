@@ -23,6 +23,22 @@ public class Platform {
     public void removeCourse(String id) {
         courses.remove(id);
     }
+    
+    public void removeUser(String id, User remover){
+      try{
+        if(remover instanceof Admin){
+             users.remove(id);
+            }
+
+        else{
+            throw new UnsupportedOperationException("Not allowed");
+            }
+        }
+
+      catch(UnsupportedOperationException e){
+            System.out.println(e.getMessage());
+        }
+    }
 
     public  Map<String,Course> getCourseList(){    
         return Map.copyOf(this.courses);
@@ -51,13 +67,15 @@ public class Platform {
     public Map<String,User> getUserList(){
         Map<String, User> users = new HashMap<>();
         for(int i = 1; i<=this.ctr; i++){
-            if(this.users.keySet().contains("S"+i)){
+            if(this.users.keySet().contains("S"+i))
+            {
                 users.put("S"+i, this.users.get("S"+i));
             } 
-            if(this.users.keySet().contains("I"+i)){
+            if(this.users.keySet().contains("I"+i))
+                {
                     users.put("I"+i, this.users.get("I"+i));
                 }
-           }
+           } 
         return users;
     }
 

@@ -8,7 +8,6 @@ public class Course {
     private String courseID, name, content, instructorID;
     private int duration; 
     private final List<String> learnerIDs = new ArrayList<>();
-  
 
       public Course(String courseID, String name, String content, 
                      String instructorID, int duration){
@@ -63,6 +62,7 @@ public class Course {
       public List<String> getLearners() {
           return List.copyOf(learnerIDs);
       }
+      
       public void addStudent(Student student){
         if(student != null){
           if(!learnerIDs.contains(student.getuserID())){

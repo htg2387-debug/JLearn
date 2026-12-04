@@ -19,17 +19,20 @@ public class Admin extends User {
         permissions.removeAll(this.permissions);
     }
     
-
     @Override
     public String showDashBoard() {
         return "ADMIN";
     }
 
     public void createCourse(String courseID, String name, String content,String instructorID, int duration){
-        Course course = new Course(courseID, name, content, instructorID, duration);
+          Course course = new Course(courseID, name, content, instructorID, duration);
           if(!(platform.getCourseList().containsKey(courseID)) && permissions.contains(Permissions.ADD_COURSE)){
                platform.addCourse(course);
          }
+    }
+
+    public void deleteCourse(String courseID){
+
     }
 
 

@@ -58,8 +58,3 @@ JLearn/
    ```
 
 *(Alternatively, open the `JLearn` folder in VS Code, IntelliJ IDEA, or Eclipse and run `Main.java` directly.)*
-
-## Default Test Credentials
-
-* **Username:** `abc`
-* **Password:** `123`
